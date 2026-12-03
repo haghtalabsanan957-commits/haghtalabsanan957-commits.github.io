@@ -1,56 +1,95 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
+<html lang="fa" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>فرم‌یار | مینی‌اپ تلگرام</title>
+<meta name="theme-color" content="#101827">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--card:#121d2e;--muted:#91a2ba;--text:#f4f7fb;--line:#26364d;--blue:#5b9cff;--green:#32c48d;--red:#ff6b78}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b48 0,#0b1220 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:#071326;font-weight:700;cursor:pointer}button.secondary{background:#26364d;color:var(--text)}button.danger{background:#4b2632;color:#ffc2c8}button:disabled{opacity:.5;cursor:wait}.wrap{max-width:760px;margin:auto;padding:20px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 24px}.brand{font-size:23px;font-weight:900}.tag{color:#9fc4ff;font-size:12px;background:#1a3150;padding:7px 10px;border-radius:30px}.card{background:linear-gradient(145deg,#152237,#101a2a);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0002}.muted{color:var(--muted);font-size:13px;line-height:1.9}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{background:#1b2a40;color:#b9c9de;white-space:nowrap}.tab.active{background:var(--blue);color:#071326}.field{margin:14px 0}.field label{display:block;font-size:14px;margin:0 0 8px}.field input,.field textarea,.field select,.control{width:100%;border:1px solid #30445f;background:#0b1524;color:var(--text);border-radius:11px;padding:12px;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}.hidden{display:none!important}.form-card h3{margin:0 0 6px}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#203d39;color:#8ef0c9}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{font-size:12px;padding:9px 11px}.notice{padding:12px;border-radius:12px;background:#342b19;color:#ffe0a0;font-size:13px;line-height:1.8;margin:12px 0}.success{background:#12352c;color:#a8f4d5}.error{background:#3b2028;color:#ffc0c8}.builder-field{padding:12px;background:#0d1828;border:1px solid var(--line);border-radius:13px;margin:10px 0}.builder-field .field{margin:8px 0}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.check input{width:auto}.empty{text-align:center;padding:35px 10px;color:var(--muted)}.small{font-size:11px;color:var(--muted)}.submission{border-top:1px solid var(--line);padding:12px 0}.loader{padding:24px;text-align:center;color:var(--muted)}@media(min-width:600px){.wrap{padding-top:32px}.card{padding:22px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div><div class="brand">فرم‌یار</div><div class="muted">سامانه ساخت و تکمیل فرم در تلگرام</div></div><span class="tag">Telegram Mini App</span></header>
+:root{color-scheme:dark;--bg:#0b1220;--card:#121d2e;--muted:#91a2ba;--text:#f4f7fb;--line:#26364d;--blue:#5b9cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b48 0,#0b1220 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:#071326;font-weight:700;cursor:pointer}button.secondary{background:#26364d;color:var(--text)}button.danger{background:#4b2632;color:#ffc2c8}.wrap{max-width:760px;margin:auto;padding:16px 14px 45px}.hidden{display:none!important}.tabs{display:flex;gap:8px;margin:10px 0 18px}.tab{background:#26364d;color:#fff}.tab.active{background:var(--blue);color:#071326}.card{background:linear-gradient(145deg,#152237,#101a2a);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.notice{padding:11px;border-radius:12px;background:#342b19;color:#ffe0a0;font-size:13px;line-height:1.8;margin:10px 0}.success{background:#12352c;color:#a8f4d5}.error{background:#3b2028;color:#ffc0c8}.empty{text-align:center;padding:30px 10px;color:var(--muted)}.content-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;font-size:16px}.media-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0}.media-grid img,.media-grid video{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:12px;background:#000}.builder-field{padding:12px;background:#0d1828;border:1px solid var(--line);border-radius:13px;margin:12px 0}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.builder-field textarea{width:100%;min-height:110px;border:1px solid #30445f;background:#0b1524;color:#fff;border-radius:11px;padding:12px;resize:vertical;margin-top:12px}.media-preview{display:flex;flex-direction:column;gap:7px;margin:10px 0}.upload-button{display:inline-block;margin:12px 0;cursor:pointer}.small{font-size:11px;color:var(--muted)}.admin-item{padding:12px;border-bottom:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:12px}
+</style></head><body><main class="wrap">
 <div id="notice" class="notice hidden"></div>
-<div class="tabs"><button class="tab active" data-tab="forms">فرم‌ها</button><button class="tab hidden" id="adminTab" data-tab="admin">مدیریت فرم‌ها</button><button class="tab hidden" id="answersTab" data-tab="answers">پاسخ‌ها</button></div>
-<section id="formsView"><div class="row between"><h2>فرم‌های فعال</h2><button class="secondary" id="refresh">بروزرسانی</button></div><div id="formsList" class="loader">در حال دریافت فرم‌ها…</div></section>
-<section id="adminView" class="hidden"><div class="row between"><h2 id="builderHeading">ساخت فرم جدید</h2><button class="secondary" id="newForm">فرم تازه</button></div>
-<div class="card"><div class="field"><label>عنوان فرم</label><input id="formTitle" maxlength="160" placeholder="مثلاً ثبت‌نام دوره"></div><div class="field"><label>توضیحات</label><textarea id="formDescription" maxlength="1000" placeholder="توضیح کوتاه درباره فرم"></textarea></div>
-<div class="row between"><h3>محتوای فرم</h3><div class="row"><button type="button" id="addTextBlock" class="secondary">افزودن متن</button><button type="button" id="addImageBlock" class="secondary">افزودن تصویر</button><button type="button" id="addField">افزودن فیلد +</button></div></div><div id="builderFields"></div><div class="actions"><button id="saveForm">ذخیره فرم</button><button class="secondary" id="cancelEdit">پاک‌کردن و انصراف</button></div></div><h3>فرم‌های ساخته‌شده</h3><div id="adminFormsList"></div></section>
-<section id="answersView" class="hidden"><div class="row between"><h2>پاسخ‌های ثبت‌شده</h2><button id="exportCsv" class="secondary">خروجی CSV</button></div><div id="answersList" class="card"><div class="empty">برای مشاهده پاسخ‌ها، دریافت را بزن.</div></div></section>
-<div id="modal"></div><footer class="small" style="text-align:center;margin-top:28px">فرم‌یار · نسخه آغازین</footer>
+<div class="tabs"><button id="adminTab" class="tab hidden">مدیریت</button></div>
+<section id="publicView"><div id="publicList" class="empty">در حال دریافت…</div></section>
+<section id="adminView" class="hidden">
+<div class="card">
+<div class="row"><button id="addText" class="secondary">افزودن متن</button><button id="addMedia" class="secondary">افزودن تصویر/ویدیو</button></div>
+<div id="editor"></div>
+<div class="actions"><button id="save">ذخیره</button><button id="cancel" class="secondary">محتوای تازه</button></div>
+</div>
+<div id="managed"></div>
+</section>
 </main>
 <script>
-const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
+const tg=window.Telegram&&window.Telegram.WebApp; if(tg){tg.ready();tg.expand();}
 const API="https://dkdrklmrayaoftzsjdjy.supabase.co/functions/v1/telegram-forms";
-let me=null,isAdmin=false,forms=[],builder=[],editingId=null,submissions=[];
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function notice(msg,type=""){const n=$("notice");n.textContent=msg;n.className="notice "+type;}
-async function api(action,data={}){if(!tg?.initData)throw new Error("این برنامه را از دکمه مینی‌اپ داخل ربات تلگرام باز کن؛ اجرای مستقیم در مرورگر مجاز نیست.");const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","x-telegram-init-data":tg.initData},body:JSON.stringify({action,...data})});const j=await r.json();if(!r.ok)throw new Error(j.error||"خطا در ارتباط با سرور");return j;}
-function showTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["forms","admin","answers"].forEach(x=>$(x+"View").classList.toggle("hidden",x!==name));if(name==="answers")loadAnswers();}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-function fieldControl(f){if(f.type==="content_text")return '<div class="muted" style="white-space:pre-wrap">'+esc(f.content)+'</div>';if(f.type==="content_image")return '<img src="'+esc(f.url)+'" alt="" style="display:block;max-width:100%;height:auto;border-radius:12px;margin:10px 0">';let req=f.required?'required':'';if(f.type==="textarea")return '<textarea name="'+esc(f.id)+'" '+req+'></textarea>';if(f.type==="select"||f.type==="multiselect"){let opts=(f.options||[]).map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join("");return '<select name="'+esc(f.id)+'" '+(f.type==="multiselect"?'multiple':'')+' '+req+'>'+(f.type==="select"?'<option value="">انتخاب کنید</option>':"")+opts+'</select>';}if(f.type==="checkbox")return '<label class="check"><input type="checkbox" name="'+esc(f.id)+'" '+req+'> بله</label>';let t={text:"text",number:"number",phone:"tel",date:"date"}[f.type]||"text";return '<input type="'+t+'" name="'+esc(f.id)+'" '+req+'>';}
-function renderForms(){const list=$("formsList");if(!forms.length){list.innerHTML='<div class="card empty">فعلاً فرمی منتشر نشده است.</div>';return;}list.innerHTML=forms.filter(f=>f.is_active||isAdmin).map(f=>'<article class="card form-card"><div class="row between"><h3>'+esc(f.title)+'</h3>'+(f.is_active?'<span class="pill">فعال</span>':'<span class="tag">غیرفعال</span>')+'</div><p class="muted">'+esc(f.description)+'</p><div class="actions"><button data-open="'+f.id+'">باز کردن فرم</button></div></article>').join("");list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openForm(b.dataset.open));}
-function openForm(id){const f=forms.find(x=>x.id===id);if(!f)return;const modal=$("modal");modal.innerHTML='<div class="card"><div class="row between"><h2>'+esc(f.title)+'</h2><button class="secondary" id="closeForm">بستن</button></div><p class="muted">'+esc(f.description)+'</p><form id="answerForm">'+f.fields.map(x=>x.type==="content_text"?'<div class="field">'+fieldControl(x)+'</div>':x.type==="content_image"?'<div class="field">'+fieldControl(x)+'</div>':'<div class="field"><label>'+esc(x.label)+(x.required?' *':'')+'</label>'+fieldControl(x)+'</div>').join("")+'<button type="submit">ارسال پاسخ</button></form></div>';modal.scrollIntoView({behavior:"smooth"});$("closeForm").onclick=()=>modal.innerHTML="";$("answerForm").onsubmit=async e=>{e.preventDefault();const answers={};for(const x of f.fields){if(x.type==="content_text"||x.type==="content_image")continue;const el=e.target.elements[x.id];if(!el)continue;answers[x.id]=x.type==="multiselect"?[...el.selectedOptions].map(o=>o.value):x.type==="checkbox"?el.checked:el.value;}try{await api("submit_form",{form_id:f.id,answers});modal.innerHTML='<div class="card notice success">پاسخ شما با موفقیت ثبت شد. سپاس از همراهی شما!</div>';tg?.HapticFeedback?.notificationOccurred("success");}catch(err){notice(err.message,"error");}};}
-function resetBuilder(){editingId=null;builder=[];$("formTitle").value="";$("formDescription").value="";$("builderHeading").textContent="ساخت فرم جدید";renderBuilder();}
-function renderBuilder(){const box=$("builderFields");box.innerHTML=builder.map((f,i)=>'<div class="builder-field"><div class="row between"><b>'+(f.type==="content_text"?"متن":f.type==="content_image"?"تصویر":"فیلد "+(i+1))+'</b><button type="button" class="danger" data-remove="'+i+'">حذف</button></div>'+(f.type==="content_text"?'<div class="field"><label>متن</label><textarea data-prop="content" data-i="'+i+'" placeholder="متن موردنظر را بنویس">'+esc(f.content||"") +'</textarea></div>':f.type==="content_image"?'<div class="field"><label>پیوند مستقیم تصویر</label><input type="url" data-prop="url" data-i="'+i+'" value="'+esc(f.url||"") +'" placeholder="https://..."></div>':'<div class="field"><label>عنوان فیلد</label><input data-prop="label" data-i="'+i+'" value="'+esc(f.label)+'" placeholder="مثلاً نام و نام خانوادگی"></div><div class="field"><label>نوع فیلد</label><select data-prop="type" data-i="'+i+'">'+[['text','پاسخ کوتاه'],['textarea','پاسخ تشریحی'],['number','عدد'],['phone','شماره تلفن'],['date','تاریخ'],['select','انتخاب یک گزینه'],['multiselect','انتخاب چند گزینه'],['checkbox','تأیید بله/خیر']].map(([v,t])=>'<option value="'+v+'" '+(f.type===v?'selected':'')+'>'+t+'</option>').join("")+'</select></div>'+(['select','multiselect'].includes(f.type)?'<div class="field"><label>گزینه‌ها (هر گزینه در یک خط)</label><textarea data-prop="options" data-i="'+i+'">'+esc((f.options||[]).join("\n"))+'</textarea></div>':"")+'<label class="check"><input type="checkbox" data-prop="required" data-i="'+i+'" '+(f.required?'checked':'')+'> پاسخ اجباری باشد</label></div>')).join("")||'<div class="empty">هنوز فیلدی اضافه نکرده‌ای.</div>';
-box.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{builder.splice(+b.dataset.remove,1);renderBuilder();});
-box.querySelectorAll("[data-prop]").forEach(el=>el.onchange=()=>{const f=builder[+el.dataset.i],p=el.dataset.prop;f[p]=p==="required"?el.checked:el.value;if(p==="type")renderBuilder();});
-box.querySelectorAll("[data-prop=label],textarea[data-prop=options],textarea[data-prop=content],input[data-prop=url]").forEach(el=>el.oninput=()=>{builder[+el.dataset.i][el.dataset.prop]=el.value;});
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let forms=[],isAdmin=false,blocks=[],editing=null;
+function note(s,type){$("notice").textContent=s;$("notice").className="notice "+(type||"");}
+async function api(action,data){if(!tg||!tg.initData)throw Error("این صفحه را از داخل ربات تلگرام باز کن.");const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","x-telegram-init-data":tg.initData},body:JSON.stringify(Object.assign({action},data||{}))});const j=await r.json();if(!r.ok)throw Error(j.error||"خطا در ارتباط با سرور");return j;}
+function mediaHTML(x){return x.kind==="video"?'<video controls playsinline preload="metadata" src="'+esc(x.url)+'"></video>':'<img loading="lazy" src="'+esc(x.url)+'" alt="">';}
+function renderPublic(){
+ const active=forms.filter(x=>x.is_active);
+ $("publicList").innerHTML=active.map(f=>'<article class="card">'+(f.fields||[]).map(b=>b.type==="content_text"?'<div class="content-text">'+esc(b.content)+'</div>':b.type==="content_media"?'<div class="media-grid">'+(b.items||[]).map(mediaHTML).join("")+'</div>':"").join("")+'</article>').join("")||'<div class="empty">محتوایی برای نمایش نیست.</div>';
 }
-$("addField").onclick=()=>{builder.push({id:crypto.randomUUID(),label:"",type:"text",required:false,options:[]});renderBuilder();};
-$("addTextBlock").onclick=()=>{builder.push({id:crypto.randomUUID(),type:"content_text",content:""});renderBuilder();};
-$("addImageBlock").onclick=()=>{builder.push({id:crypto.randomUUID(),type:"content_image",url:""});renderBuilder();};
-$("newForm").onclick=resetBuilder;$("cancelEdit").onclick=resetBuilder;
-$("saveForm").onclick=async()=>{const title=$("formTitle").value.trim();if(!title){notice("عنوان فرم را وارد کن.","error");return;}if(!builder.length){notice("حداقل یک فیلد به فرم اضافه کن.","error");return;}try{const data={title,description:$("formDescription").value,fields:builder};await api(editingId?"update_form":"create_form",editingId?{id:editingId,...data}:data);notice("فرم با موفقیت ذخیره شد.","success");resetBuilder();await load();}catch(e){notice(e.message,"error");}};
-function renderAdmin(){if(!isAdmin)return;$("adminFormsList").innerHTML=forms.map(f=>'<article class="card"><div class="row between"><b>'+esc(f.title)+'</b><span class="small">'+(f.is_active?'فعال':'غیرفعال')+'</span></div><div class="actions"><button class="secondary" data-edit="'+f.id+'">ویرایش</button><button class="secondary" data-toggle="'+f.id+'">'+(f.is_active?'غیرفعال‌کردن':'فعال‌کردن')+'</button><button class="danger" data-delete="'+f.id+'">حذف</button></div></article>').join("")||'<div class="empty">هنوز فرمی ساخته نشده.</div>';
-$("adminFormsList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const f=forms.find(x=>x.id===b.dataset.edit);editingId=f.id;$("formTitle").value=f.title;$("formDescription").value=f.description;builder=structuredClone(f.fields||[]);$("builderHeading").textContent="ویرایش فرم";renderBuilder();window.scrollTo({top:0,behavior:"smooth"});});
-$("adminFormsList").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{const f=forms.find(x=>x.id===b.dataset.toggle);try{await api("toggle_form",{id:f.id,is_active:!f.is_active});await load();}catch(e){notice(e.message,"error");}});
-$("adminFormsList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("این فرم و پاسخ‌های مربوط به آن حذف شود؟"))return;try{await api("delete_form",{id:b.dataset.delete});await load();notice("فرم حذف شد.","success");}catch(e){notice(e.message,"error");}});
+function renderEditor(){
+ $("editor").innerHTML=blocks.map((b,i)=>{
+  const head='<div class="row"><b>'+(b.type==="content_text"?"متن":"تصویر/ویدیو")+'</b><button class="danger" data-del="'+i+'">حذف بخش</button></div>';
+  if(b.type==="content_text")return '<div class="builder-field">'+head+'<textarea data-text="'+i+'" placeholder="متن را بنویس">'+esc(b.content||"")+'</textarea></div>';
+  const previews=(b.items||[]).map((x,j)=>'<div class="media-preview"><div class="media-grid">'+mediaHTML(x)+'</div><button class="danger" data-delmedia="'+i+':'+j+'">حذف فایل</button></div>').join("");
+  return '<div class="builder-field">'+head+'<div class="media-grid">'+previews+'</div><label class="upload-button"><input type="file" data-files="'+i+'" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden><span class="tab" style="display:inline-block;padding:10px 14px;border-radius:10px">انتخاب چند تصویر یا ویدیو</span></label><div class="small">حداکثر ۲۰ فایل در هر بخش؛ هر فایل حداکثر ۵۰ مگابایت.</div></div>';
+ }).join("")||'<div class="empty">یکی از دو مورد را اضافه کن.</div>';
+ $("editor").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{blocks.splice(+b.dataset.del,1);renderEditor();});
+ $("editor").querySelectorAll("[data-text]").forEach(e=>e.oninput=()=>blocks[+e.dataset.text].content=e.value);
+ $("editor").querySelectorAll("[data-delmedia]").forEach(b=>b.onclick=()=>{const p=b.dataset.delmedia.split(":").map(Number);blocks[p[0]].items.splice(p[1],1);renderEditor();});
+ $("editor").querySelectorAll("[data-files]").forEach(e=>e.onchange=async()=>{
+  const idx=+e.dataset.files,files=Array.from(e.files||[]);
+  if((blocks[idx].items||[]).length+files.length>20){note("در هر بخش حداکثر ۲۰ فایل انتخاب کن.","error");return;}
+  e.disabled=true;note("در حال بارگذاری…");
+  try{
+   for(const file of files){
+    if(file.size>50*1024*1024)throw Error("حجم هر فایل باید حداکثر ۵۰ مگابایت باشد.");
+    const fd=new FormData();fd.append("file",file);
+    const r=await fetch(API,{method:"POST",headers:{"x-telegram-init-data":tg.initData},body:fd});
+    const j=await r.json();if(!r.ok)throw Error(j.error||"بارگذاری ناموفق بود.");
+    blocks[idx].items.push(j.item);
+   }
+   note("فایل‌ها بارگذاری شدند.","success");
+  }catch(err){note(err.message,"error");}
+  renderEditor();
+ });
 }
-async function load(){try{const d=await api("list_forms");me=d.user;isAdmin=d.isAdmin;forms=d.forms||[];$("adminTab").classList.toggle("hidden",!isAdmin);$("answersTab").classList.toggle("hidden",!isAdmin);renderForms();renderAdmin();if(!isAdmin)notice("خوش آمدی! فرم موردنظر را باز کن و پاسخ بده.","success");else notice("ورود مدیر تأیید شد. می‌توانی فرم بسازی و پاسخ‌ها را ببینی.","success");}catch(e){notice(e.message,"error");$("formsList").innerHTML='<div class="card empty">برای شروع، برنامه باید از داخل ربات تلگرام باز شود و توکن ربات در تنظیمات سرور ثبت شده باشد.</div>';}}
-async function loadAnswers(){if(!isAdmin)return;try{submissions=(await api("list_submissions")).submissions||[];$("answersList").innerHTML=submissions.map(s=>'<div class="submission"><b>'+esc(s.forms?.title||"فرم")+'</b><div class="small">کاربر: '+esc(s.telegram_username||s.telegram_user_id)+' · '+new Date(s.submitted_at).toLocaleString("fa-IR")+'</div><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd8e8">'+esc(JSON.stringify(s.answers,null,2))+'</pre></div>').join("")||'<div class="empty">هنوز پاسخی ثبت نشده است.</div>';}catch(e){notice(e.message,"error");}}
-$("exportCsv").onclick=()=>{const rows=[["عنوان فرم","شناسه تلگرام","نام کاربری","تاریخ","پاسخ‌ها"],...submissions.map(s=>[s.forms?.title||"",s.telegram_user_id,s.telegram_username||"",s.submitted_at,JSON.stringify(s.answers)])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="form-responses.csv";a.click();URL.revokeObjectURL(a.href);};
-$("refresh").onclick=load;
-renderBuilder();load();
+$("addText").onclick=()=>{blocks.push({id:crypto.randomUUID(),type:"content_text",content:""});renderEditor();};
+$("addMedia").onclick=()=>{blocks.push({id:crypto.randomUUID(),type:"content_media",items:[]});renderEditor();};
+function fresh(){editing=null;blocks=[];renderEditor();}
+$("cancel").onclick=fresh;
+$("save").onclick=async()=>{
+ if(!blocks.length){note("متن یا تصویر/ویدیو اضافه کن.","error");return;}
+ if(blocks.some(b=>b.type==="content_text"&&!String(b.content||"").trim())){note("متن خالی را کامل کن یا حذفش کن.","error");return;}
+ if(blocks.some(b=>b.type==="content_media"&&!(b.items||[]).length)){note("برای بخش رسانه فایلی انتخاب کن یا آن بخش را حذف کن.","error");return;}
+ try{
+  const old=editing?forms.find(x=>x.id===editing):null;
+  const data={title:old?old.title:"محتوا "+Date.now(),description:"",fields:blocks};
+  await api(editing?"update_form":"create_form",editing?Object.assign({id:editing},data):data);
+  note("ذخیره شد.","success");fresh();await load();
+ }catch(e){note(e.message,"error");}
+};
+function renderManaged(){
+ if(!isAdmin)return;
+ $("managed").innerHTML=forms.map(f=>'<div class="admin-item"><div>'+ (f.is_active?"فعال":"پنهان")+'</div><div class="actions"><button class="secondary" data-edit="'+f.id+'">ویرایش</button><button class="secondary" data-toggle="'+f.id+'">'+(f.is_active?"پنهان‌کردن":"نمایش")+'</button><button class="danger" data-delete="'+f.id+'">حذف</button></div></div>').join("");
+ $("managed").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=b.dataset.edit;const f=forms.find(x=>x.id===editing);blocks=structuredClone(f.fields||[]);renderEditor();window.scrollTo({top:0,behavior:"smooth"});});
+ $("managed").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{const f=forms.find(x=>x.id===b.dataset.toggle);try{await api("toggle_form",{id:f.id,is_active:!f.is_active});await load();}catch(e){note(e.message,"error");}});
+ $("managed").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("این محتوا حذف شود؟"))return;try{await api("delete_form",{id:b.dataset.delete});await load();note("حذف شد.","success");}catch(e){note(e.message,"error");}});
+}
+$("adminTab").onclick=()=>{$("publicView").classList.add("hidden");$("adminView").classList.remove("hidden");$("adminTab").classList.add("active");};
+async function load(){
+ try{
+  const d=await api("list_forms");forms=d.forms||[];isAdmin=!!d.isAdmin;
+  $("adminTab").classList.toggle("hidden",!isAdmin);
+  renderPublic();renderManaged();
+  if(isAdmin){$("adminTab").classList.remove("hidden");$("publicView").classList.add("hidden");$("adminView").classList.remove("hidden");$("adminTab").classList.add("active");}
+  else $("notice").classList.add("hidden");
+ }catch(e){note(e.message,"error");$("publicList").textContent="برای دیدن محتوا، مینی‌اپ را از داخل ربات باز کن.";}
+}
+renderEditor();load();
 </script></body></html>
