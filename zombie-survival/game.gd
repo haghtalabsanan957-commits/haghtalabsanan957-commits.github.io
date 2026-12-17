@@ -224,6 +224,8 @@ func _physics_process(delta):
 func _process(delta):
     if ended: return
     fire_clock=maxf(0,fire_clock-delta)
+    for z in get_tree().get_nodes_in_group("zombies"):
+        if is_instance_valid(z): _zombie_ai(z,delta)
     spawn_clock-=delta
     if spawned<wave_size and spawn_clock<=0:
         _spawn_zombie()
