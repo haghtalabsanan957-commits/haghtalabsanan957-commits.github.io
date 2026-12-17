@@ -41,6 +41,9 @@ jobs:
       - name: Import project
         working-directory: zombie-survival
         run: godot --headless --editor --path . --import
+      - name: Install Android build template
+        working-directory: zombie-survival
+        run: godot --headless --editor --path . --install-android-build-template
       - name: Export APK
         working-directory: zombie-survival
         run: |
