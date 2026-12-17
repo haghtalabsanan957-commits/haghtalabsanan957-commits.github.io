@@ -1,0 +1,50 @@
+name: Build Dead Zone Android APK
+on:
+  push:
+    branches: [zombie-survival-game]
+    paths:
+      - "zombie-survival/**"
+      - ".github/workflows/build-deadzone-android.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+      - name: Install Godot 4.3 and export templates
+        run: |
+          V=4.3
+          wget -q "https://github.com/godotengine/godot/releases/download/$V-stable/Godot_v$V-stable_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip -d godot-bin
+          sudo install godot-bin/Godot_v$V-stable_linux.x86_64 /usr/local/bin/godot
+          wget -q "https://github.com/godotengine/godot/releases/download/$V-stable/Godot_v$V-stable_export_templates.tpz" -O templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates/$V.stable"
+          unzip -q templates.tpz -d templates-unpacked
+          cp -a templates-unpacked/templates/. "$HOME/.local/share/godot/export_templates/$V.stable/"
+      - name: Create debug keystore
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+      - name: Import project
+        working-directory: zombie-survival
+        run: godot --headless --editor --path . --import
+      - name: Export APK
+        working-directory: zombie-survival
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/DeadZone.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeadZone-Android-APK
+          path: zombie-survival/build/DeadZone.apk
+          if-no-files-found: error
+          retention-days: 30
