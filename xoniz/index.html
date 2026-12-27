@@ -22,6 +22,10 @@ footer{border-top:1px solid #ffffff12;color:#729397;font-size:11px;padding:20px 
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:185px minmax(0,1fr);gap:20px}}
 @media(max-width:720px){.top{height:60px;padding:0 13px;gap:12px}.logo{font-size:24px}.toplinks,.profile{display:none}.search{width:auto;flex:1}.search input{height:36px}.layout{padding:18px 14px 45px}.page-head h1{font-size:21px}.page-head p{font-size:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.thumb{height:130px}.zombie{font-size:65px}.shelf{margin-top:22px}}
 @media(max-width:370px){.grid{gap:10px}.thumb{height:112px}}
+
+/* Disable long-press text selection and browser callout on mobile */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style></head>
 <body>
 <header class="top"><a class="logo" href="#">XONI<span>Z</span></a><label class="search"><input id="search" type="search" placeholder="جست‌وجوی بازی‌ها..." oninput="filterGames()"></label><nav class="toplinks"><a href="#discover">کشف بازی‌ها</a><a href="#recommended">پیشنهادها</a></nav><span class="profile">🎮 بازیکن</span></header>
@@ -36,4 +40,7 @@ footer{border-top:1px solid #ffffff12;color:#729397;font-size:11px;padding:20px 
 <footer>© 2026 XONIZ — دنیای بازی‌ها 💚</footer>
 <script>
 function filterGames(){const q=document.getElementById('search').value.trim().toLowerCase();let count=0;document.querySelectorAll('#gameGrid .game').forEach(card=>{const show=!q||card.dataset.name.includes(q);card.style.display=show?'':'none';if(show)count++});document.getElementById('empty').style.display=count?'none':'block'}
+
+document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
+document.addEventListener('dragstart',function(e){e.preventDefault()});
 </script></body></html>
