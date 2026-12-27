@@ -43,4 +43,20 @@ function filterGames(){const q=document.getElementById('search').value.trim().to
 
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
 document.addEventListener('dragstart',function(e){e.preventDefault()});
+
+/* Force-clear accidental text selection on touch browsers */
+(function(){
+  function clearSelection(){
+    const active=document.activeElement;
+    if(active && (active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.isContentEditable)) return;
+    const sel=window.getSelection && window.getSelection();
+    if(sel && sel.rangeCount) sel.removeAllRanges();
+  }
+  document.addEventListener('selectionchange',clearSelection);
+  document.addEventListener('touchend',function(){setTimeout(clearSelection,0)},{passive:true});
+  document.addEventListener('touchcancel',clearSelection,{passive:true});
+  document.addEventListener('contextmenu',function(e){
+    if(!e.target.closest('input,textarea,[contenteditable="true"]')){e.preventDefault();clearSelection();}
+  },true);
+})();
 </script></body></html>
