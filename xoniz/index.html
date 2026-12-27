@@ -26,6 +26,21 @@ footer{border-top:1px solid #ffffff12;color:#729397;font-size:11px;padding:20px 
 /* Disable long-press text selection and browser callout on mobile */
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* Floating game details popup */
+.modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#0008;backdrop-filter:blur(3px)}
+.modal-backdrop.open{display:flex}
+.game-modal{position:relative;width:min(420px,calc(100vw - 36px));max-height:calc(100% - 36px);overflow:auto;background:#0d292f;border:1px solid #28616a;border-radius:20px;padding:24px;color:var(--text);box-shadow:0 18px 60px #0009;text-align:center;animation:modalPop .18s ease-out}
+@keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:absolute;top:10px;left:12px;width:38px;height:38px;border:1px solid #ffffff20;border-radius:50%;background:#123940;color:white;font-size:26px;cursor:pointer}
+.modal-art{width:96px;height:96px;margin:2px auto 10px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle,#754038,#142c31 72%);font-size:58px}
+.game-modal h2{margin:8px 0;font-size:23px;direction:ltr}
+.modal-summary{margin:0;color:#c3d9d9;font-size:14px}
+.detail-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0}
+.detail-chips span{background:#123940;border:1px solid #28535a;border-radius:30px;padding:7px 10px;color:#b9f4e7;font-size:11px}
+.modal-description{color:var(--muted);font-size:12px;line-height:1.9;margin:8px 0 18px}
+.start-game{display:block;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,#00d6a2,#25c6df);color:#042a28;font-weight:900;font-size:14px}
+@media(max-width:420px){.game-modal{padding:21px 17px}.modal-art{width:82px;height:82px;font-size:50px}}
 </style></head>
 <body>
 <header class="top"><a class="logo" href="#">XONI<span>Z</span></a><label class="search"><input id="search" type="search" placeholder="جست‌وجوی بازی‌ها..." oninput="filterGames()"></label><nav class="toplinks"><a href="#discover">کشف بازی‌ها</a><a href="#recommended">پیشنهادها</a></nav><span class="profile">🎮 بازیکن</span></header>
@@ -34,9 +49,20 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <div class="page-head"><div><h1>پیشنهاد شده برای تو</h1><p>بازی‌های منتخب XONIZ؛ پایین برو و بازی‌های بیشتری کشف کن.</p></div><span class="sort">پیشنهادهای امروز ✨</span></div>
 <section class="shelf" id="recommended"><div class="shelf-head"><h2>پیشنهادهای ویژه</h2><span>منتخب XONIZ</span></div>
 <div class="grid" id="gameGrid">
-<article class="game" role="link" tabindex="0" onclick="location.href='https://haghtalabsanan957-commits.github.io/ZOMVEX/'" onkeydown="if(event.key==='Enter')location.href='https://haghtalabsanan957-commits.github.io/ZOMVEX/'" data-category="action" data-name="zomvex زامبکس زامبی بقا اکشن"><div class="thumb"><span class="badge">اکشن • بقا</span><span class="zombie">🧟</span><span class="playmark">▶</span></div><div class="game-info"><div class="game-title">ZOMVEX</div><div class="game-desc">برای ورود کلیک کن و در برابر موج زامبی‌ها زنده بمان!</div><div class="game-meta"><span>🎮 سه‌بعدی</span><span class="status">● قابل بازی</span></div></div></article>
+<article class="game" role="button" tabindex="0" aria-haspopup="dialog" aria-label="نمایش اطلاعات بازی ZOMVEX" onclick="openGameDetails()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameDetails()}" data-category="action" data-name="zomvex زامبکس زامبی بقا اکشن"><div class="thumb"><span class="badge">اکشن • بقا</span><span class="zombie">🧟</span><span class="playmark">▶</span></div><div class="game-info"><div class="game-title">ZOMVEX</div><div class="game-desc">برای ورود کلیک کن و در برابر موج زامبی‌ها زنده بمان!</div><div class="game-meta"><span>🎮 سه‌بعدی</span><span class="status">● قابل بازی</span></div></div></article>
 </div><div class="empty" id="empty">بازی‌ای در این دسته پیدا نشد.</div></section>
 </main></div>
+<div class="modal-backdrop" id="gameModal" aria-hidden="true">
+  <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" aria-label="بستن" onclick="closeGameDetails()">×</button>
+    <div class="modal-art">🧟</div>
+    <h2 id="modalTitle">ZOMVEX</h2>
+    <p class="modal-summary">در برابر موج زامبی‌ها مقاومت کن و تا جای ممکن زنده بمان!</p>
+    <div class="detail-chips"><span>⚔️ سبک: اکشن و بقا</span><span>🎮 نوع بازی: سه‌بعدی</span></div>
+    <p class="modal-description">آماده نبرد با زامبی‌ها شو؛ وارد بازی شو و برای زنده ماندن تلاش کن.</p>
+    <a class="start-game" href="https://haghtalabsanan957-commits.github.io/ZOMVEX/" target="_blank" rel="noopener">▶ شروع بازی</a>
+  </section>
+</div>
 <footer>© 2026 XONIZ — دنیای بازی‌ها 💚</footer>
 <script>
 function filterGames(){const q=document.getElementById('search').value.trim().toLowerCase();let count=0;document.querySelectorAll('#gameGrid .game').forEach(card=>{const show=!q||card.dataset.name.includes(q);card.style.display=show?'':'none';if(show)count++});document.getElementById('empty').style.display=count?'none':'block'}
@@ -59,4 +85,9 @@ document.addEventListener('dragstart',function(e){e.preventDefault()});
     if(!e.target.closest('input,textarea,[contenteditable="true"]')){e.preventDefault();clearSelection();}
   },true);
 })();
+
+function openGameDetails(){const m=document.getElementById('gameModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';m.querySelector('.modal-close').focus()}
+function closeGameDetails(){const m=document.getElementById('gameModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';document.querySelector('.game[aria-haspopup="dialog"]')?.focus()}
+document.getElementById('gameModal').addEventListener('click',function(e){if(e.target===this)closeGameDetails()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('gameModal').classList.contains('open'))closeGameDetails()});
 </script></body></html>
