@@ -49,18 +49,19 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <div class="page-head"><h1>پیشنهادی</h1></div>
 <section class="shelf" id="recommended">
 <div class="grid" id="gameGrid">
-<article class="game" role="button" tabindex="0" aria-haspopup="dialog" aria-label="نمایش اطلاعات بازی ZOMVEX" onclick="openGameDetails()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameDetails()}" data-category="action" data-name="zomvex زامبکس زامبی بقا اکشن"><div class="thumb"><span class="badge">اکشن • بقا</span><span class="zombie">🧟</span><span class="playmark">▶</span></div><div class="game-info"><div class="game-title">ZOMVEX</div><div class="game-desc">برای ورود کلیک کن و در برابر موج زامبی‌ها زنده بمان!</div><div class="game-meta"><span>🎮 سه‌بعدی</span><span class="status">● قابل بازی</span></div></div></article>
+<article class="game" role="button" tabindex="0" aria-haspopup="dialog" aria-label="نمایش اطلاعات بازی ZOMVEX" onclick="openGameDetails('zomvex')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameDetails('zomvex')}" data-category="action" data-name="zomvex زامبکس زامبی بقا اکشن"><div class="thumb"><span class="badge">اکشن • بقا</span><span class="zombie">🧟</span><span class="playmark">▶</span></div><div class="game-info"><div class="game-title">ZOMVEX</div><div class="game-desc">برای ورود کلیک کن و در برابر موج زامبی‌ها زنده بمان!</div><div class="game-meta"><span>🎮 سه‌بعدی</span><span class="status">● قابل بازی</span></div></div></article>
+<article class="game" role="button" tabindex="0" aria-haspopup="dialog" aria-label="نمایش اطلاعات بازی بخش مردگان" onclick="openGameDetails('dead')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameDetails('dead')}" data-category="action" data-name="بخش مردگان dead sector زامبی بقا اکشن"><div class="thumb" style="background:radial-gradient(ellipse at 50% 80%,#536b42 0,#263d35 38%,#142c31 78%)"><span class="badge">اکشن • بقا</span><span class="zombie">☠️</span><span class="playmark">▶</span></div><div class="game-info"><div class="game-title" style="direction:rtl">بخش مردگان</div><div class="game-desc">در دنیای خطرناک زامبی‌ها برای بقا بجنگ!</div><div class="game-meta"><span>🎮 اکشن</span><span class="status">● قابل بازی</span></div></div></article>
 </div><div class="empty" id="empty">بازی‌ای در این دسته پیدا نشد.</div></section>
 </main></div>
 <div class="modal-backdrop" id="gameModal" aria-hidden="true">
   <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" type="button" aria-label="بستن" onclick="closeGameDetails()">×</button>
-    <div class="modal-art">🧟</div>
+    <div class="modal-art" id="modalArt">🧟</div>
     <h2 id="modalTitle">ZOMVEX</h2>
-    <p class="modal-summary">در برابر موج زامبی‌ها مقاومت کن و تا جای ممکن زنده بمان!</p>
-    <div class="detail-chips"><span>⚔️ سبک: اکشن و بقا</span><span>🎮 نوع بازی: سه‌بعدی</span></div>
-    <p class="modal-description">آماده نبرد با زامبی‌ها شو؛ وارد بازی شو و برای زنده ماندن تلاش کن.</p>
-    <a class="start-game" href="https://haghtalabsanan957-commits.github.io/ZOMVEX/" target="_blank" rel="noopener">▶ شروع بازی</a>
+    <p class="modal-summary" id="modalSummary">در برابر موج زامبی‌ها مقاومت کن و تا جای ممکن زنده بمان!</p>
+    <div class="detail-chips" id="modalChips"><span>⚔️ سبک: اکشن و بقا</span><span>🎮 نوع بازی: سه‌بعدی</span></div>
+    <p class="modal-description" id="modalDescription">آماده نبرد با زامبی‌ها شو؛ وارد بازی شو و برای زنده ماندن تلاش کن.</p>
+    <a class="start-game" id="startGame" href="https://haghtalabsanan957-commits.github.io/ZOMVEX/" target="_blank" rel="noopener">▶ شروع بازی</a>
   </section>
 </div>
 <footer>© 2026 XONIZ — دنیای بازی‌ها 💚 | سازنده: سانان حق‌طلب</footer>
@@ -86,7 +87,9 @@ document.addEventListener('dragstart',function(e){e.preventDefault()});
   },true);
 })();
 
-function openGameDetails(){const m=document.getElementById('gameModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';m.querySelector('.modal-close').focus()}
+const gameDetails={zomvex:{title:'ZOMVEX',art:'🧟',summary:'در برابر موج زامبی‌ها مقاومت کن و تا جای ممکن زنده بمان!',chips:['⚔️ سبک: اکشن و بقا','🎮 نوع بازی: سه‌بعدی'],description:'آماده نبرد با زامبی‌ها شو؛ وارد بازی شو و برای زنده ماندن تلاش کن.',url:'https://haghtalabsanan957-commits.github.io/ZOMVEX/'},
+dead:{title:'بخش مردگان',art:'☠️',summary:'در دنیایی پر از زامبی، برای زنده ماندن مبارزه کن!',chips:['⚔️ سبک: اکشن و بقا','🎮 نوع بازی: بقا'],description:'وارد منطقه آلوده شو، خطرها را پشت سر بگذار و برای بقا تلاش کن.',url:'https://xoniz-zombie-survival.pages.dev'}};
+function openGameDetails(id='zomvex'){const d=gameDetails[id]||gameDetails.zomvex;document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalArt').textContent=d.art;document.getElementById('modalSummary').textContent=d.summary;document.getElementById('modalChips').innerHTML=d.chips.map(x=>'<span>'+x+'</span>').join('');document.getElementById('modalDescription').textContent=d.description;document.getElementById('startGame').href=d.url;const m=document.getElementById('gameModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';m.querySelector('.modal-close').focus()}
 function closeGameDetails(){const m=document.getElementById('gameModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';document.querySelector('.game[aria-haspopup="dialog"]')?.focus()}
 document.getElementById('gameModal').addEventListener('click',function(e){if(e.target===this)closeGameDetails()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('gameModal').classList.contains('open'))closeGameDetails()});
