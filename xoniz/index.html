@@ -51,8 +51,6 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <div class="layout">
 <main class="main" id="discover">
 <div class="page-head"><h1>پیشنهادی</h1></div>
-<div class="rating-panel site-rating" id="ratingPanel"><div class="rating-heading"><span>رضایت کلی بازیکنان از کل سایت XONIZ</span><strong class="rating-percent" id="ratingPercent">—</strong></div><div class="rating-track"><div class="rating-fill" id="ratingFill"></div></div><div class="rating-actions"><button class="rating-btn" id="likeBtn" type="button">👍 لایک سایت</button><button class="rating-btn" id="dislikeBtn" type="button">👎 دیسلایک سایت</button></div><div class="rating-counts" id="ratingCounts">در حال دریافت رأی‌های همه کاربران…</div></div>
-
 <section class="shelf" id="recommended">
 <div class="grid" id="gameGrid">
 <article class="game" role="button" tabindex="0" aria-haspopup="dialog" aria-label="نمایش اطلاعات بازی ZOMVEX" onclick="openGameDetails('zomvex')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameDetails('zomvex')}" data-category="action" data-name="zomvex زامبکس زامبی بقا اکشن"><div class="thumb"><div class="thumb-art"></div><span class="badge">اکشن • بقا</span><span class="playmark">▶</span></div><div class="game-info"><div class="game-title">ZOMVEX</div><div class="game-desc">برای ورود کلیک کن و در برابر موج زامبی‌ها زنده بمان!</div><div class="game-meta"><span>🎮 سه‌بعدی</span><span class="status">● قابل بازی</span></div></div></article>
@@ -67,6 +65,12 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
     <p class="modal-summary" id="modalSummary">در برابر موج زامبی‌ها مقاومت کن و تا جای ممکن زنده بمان!</p>
     <div class="detail-chips" id="modalChips"><span>⚔️ سبک: اکشن و بقا</span><span>🎮 نوع بازی: سه‌بعدی</span></div>
     <p class="modal-description" id="modalDescription">آماده نبرد با زامبی‌ها شو؛ وارد بازی شو و برای زنده ماندن تلاش کن.</p>
+    <div class="rating-panel game-rating" id="gameRating" hidden>
+      <div class="rating-heading"><span>رضایت بازیکنان از این بازی</span><strong class="rating-percent" id="gameRatingPercent">—</strong></div>
+      <div class="rating-track"><div class="rating-fill" id="gameRatingFill"></div></div>
+      <div class="rating-actions"><button class="rating-btn" id="gameLikeBtn" type="button">👍 لایک</button><button class="rating-btn" id="gameDislikeBtn" type="button">👎 دیسلایک</button></div>
+      <div class="rating-counts" id="gameRatingCounts">برای رأی دادن، ابتدا بازی را شروع کن.</div>
+    </div>
     <a class="start-game" id="startGame" href="https://haghtalabsanan957-commits.github.io/ZOMVEX/" target="_blank" rel="noopener">▶ شروع بازی</a>
   </section>
 </div>
@@ -99,14 +103,16 @@ const RATING_API='https://xoniz-ratings-api.sananhagh2.workers.dev';
 const VISITOR_KEY='xoniz_site_visitor_v1';
 let visitorId=localStorage.getItem(VISITOR_KEY);
 if(!visitorId){visitorId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem(VISITOR_KEY,visitorId)}
-let mySiteVote=localStorage.getItem('xoniz_site_vote_v1')||'';
-function paintSiteRating(r){document.getElementById('ratingPercent').textContent=r.total?r.percent+'٪':'—';document.getElementById('ratingFill').style.width=(r.percent||0)+'%';document.getElementById('ratingCounts').textContent=r.total?'👍 '+r.likes+'  •  👎 '+r.dislikes+'  •  مجموع '+r.total+' رأی ثبت‌شده از کاربران کل سایت':'هنوز رأیی ثبت نشده';document.getElementById('likeBtn').classList.toggle('active',mySiteVote==='like');document.getElementById('dislikeBtn').classList.toggle('active',mySiteVote==='dislike')}
-async function loadSiteRating(){try{const r=await fetch(RATING_API,{cache:'no-store'});if(!r.ok)throw Error('rating unavailable');paintSiteRating(await r.json())}catch(e){document.getElementById('ratingCounts').textContent='اتصال به سامانه رأی‌گیری برقرار نشد؛ دوباره تلاش کن.'}}
-async function castSiteVote(vote){const buttons=[document.getElementById('likeBtn'),document.getElementById('dislikeBtn')];buttons.forEach(b=>b.disabled=true);try{const r=await fetch(RATING_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vote,visitorId})});if(!r.ok)throw Error('vote failed');mySiteVote=vote;localStorage.setItem('xoniz_site_vote_v1',vote);paintSiteRating(await r.json())}catch(e){document.getElementById('ratingCounts').textContent='ثبت رأی ناموفق بود؛ دوباره امتحان کن.'}finally{buttons.forEach(b=>b.disabled=false)}}
-document.getElementById('likeBtn').addEventListener('click',()=>castSiteVote('like'));
-document.getElementById('dislikeBtn').addEventListener('click',()=>castSiteVote('dislike'));
-loadSiteRating();
-function openGameDetails(id='zomvex'){const d=gameDetails[id]||gameDetails.zomvex;document.getElementById('modalTitle').textContent=d.title;const art=document.getElementById('modalArt');const artBox=document.querySelectorAll('.thumb-art')[id==='dead'?1:0];const cardImage=artBox&&artBox.querySelector('img');if(cardImage){const modalImage=document.createElement('img');modalImage.src=cardImage.src;modalImage.alt=d.title;art.replaceChildren(modalImage)}else{art.textContent=d.art;}document.getElementById('modalSummary').textContent=d.summary;document.getElementById('modalChips').innerHTML=d.chips.map(x=>'<span>'+x+'</span>').join('');document.getElementById('modalDescription').textContent=d.description;document.getElementById('startGame').href=d.url;const m=document.getElementById('gameModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';m.querySelector('.modal-close').focus()}
+let activeGameId='zomvex';
+const openedKey=id=>'xoniz_opened_'+id;
+const voteKey=id=>'xoniz_vote_'+id;
+function paintGameRating(r){document.getElementById('gameRatingPercent').textContent=r.total?r.percent+'٪':'—';document.getElementById('gameRatingFill').style.width=(r.percent||0)+'%';document.getElementById('gameRatingCounts').textContent=r.total?'👍 '+r.likes+'  •  👎 '+r.dislikes+'  •  مجموع '+r.total+' رأی':'هنوز رأیی برای این بازی ثبت نشده';const v=localStorage.getItem(voteKey(activeGameId))||'';document.getElementById('gameLikeBtn').classList.toggle('active',v==='like');document.getElementById('gameDislikeBtn').classList.toggle('active',v==='dislike')}
+async function loadGameRating(){try{const r=await fetch(RATING_API+'?gameId='+encodeURIComponent(activeGameId),{cache:'no-store'});if(!r.ok)throw Error('load failed');paintGameRating(await r.json())}catch(e){document.getElementById('gameRatingCounts').textContent='دریافت رضایت ناموفق بود؛ دوباره تلاش کن.'}}
+async function castGameVote(vote){const buttons=[document.getElementById('gameLikeBtn'),document.getElementById('gameDislikeBtn')];buttons.forEach(b=>b.disabled=true);try{const r=await fetch(RATING_API+'?gameId='+encodeURIComponent(activeGameId),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vote,visitorId})});if(!r.ok)throw Error('vote failed');localStorage.setItem(voteKey(activeGameId),vote);paintGameRating(await r.json())}catch(e){document.getElementById('gameRatingCounts').textContent='ثبت رأی ناموفق بود؛ دوباره امتحان کن.'}finally{buttons.forEach(b=>b.disabled=false)}}
+document.getElementById('gameLikeBtn').addEventListener('click',()=>castGameVote('like'));
+document.getElementById('gameDislikeBtn').addEventListener('click',()=>castGameVote('dislike'));
+document.getElementById('startGame').addEventListener('click',()=>{localStorage.setItem(openedKey(activeGameId),'1');document.getElementById('gameRating').hidden=false;loadGameRating()});
+function openGameDetails(id='zomvex'){activeGameId=id;const d=gameDetails[id]||gameDetails.zomvex;document.getElementById('gameRating').hidden=localStorage.getItem(openedKey(id))!=='1';if(!document.getElementById('gameRating').hidden)loadGameRating();document.getElementById('modalTitle').textContent=d.title;const art=document.getElementById('modalArt');const artBox=document.querySelectorAll('.thumb-art')[id==='dead'?1:0];const cardImage=artBox&&artBox.querySelector('img');if(cardImage){const modalImage=document.createElement('img');modalImage.src=cardImage.src;modalImage.alt=d.title;art.replaceChildren(modalImage)}else{art.textContent=d.art;}document.getElementById('modalSummary').textContent=d.summary;document.getElementById('modalChips').innerHTML=d.chips.map(x=>'<span>'+x+'</span>').join('');document.getElementById('modalDescription').textContent=d.description;document.getElementById('startGame').href=d.url;const m=document.getElementById('gameModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';m.querySelector('.modal-close').focus()}
 function closeGameDetails(){const m=document.getElementById('gameModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';document.querySelector('.game[aria-haspopup="dialog"]')?.focus()}
 document.getElementById('gameModal').addEventListener('click',function(e){if(e.target===this)closeGameDetails()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('gameModal').classList.contains('open'))closeGameDetails()});
